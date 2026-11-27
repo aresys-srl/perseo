@@ -925,6 +925,30 @@ class TestSignalProcessing:
             rtol=0,
         )
 
+    def test_nan_uniform_filter_ignores_nan(self) -> None:
+        a = np.array([[1.0, 2.0, 3.0], [4.0, np.nan, 6.0], [7.0, 8.0, 9.0]])
+        expected = np.array([[0.875, 2.0, 1.375], [2.75, 5.0, 3.5], [2.375, 4.25, 2.875]])
+        out = sp.nan_uniform_filter(a, size=3)
+        np.testing.assert_allclose(
+            out,
+            expected,
+            atol=self.tolerance,
+            rtol=0,
+        )
+
+    def test_nan_hole_larger_than_kernel(self) -> None:
+        a = np.full((9, 9), 2.0)
+        a[2:7, 2:7] = np.nan  # 5x5 hole, larger than the 3x3 kernel
+
+        out = sp.nan_uniform_filter(a, size=3)
+
+        expected_nan = np.zeros((9, 9), dtype=bool)
+        expected_nan[3:6, 2:7] = True
+        expected_nan[2, 3:6] = True
+        expected_nan[6, 3:6] = True
+        assert np.array_equal(np.isnan(out), expected_nan)
+        assert np.sum(np.isnan(out[~expected_nan])) == 0
+
 
 def measure_frequency_shift(signal1: npt.NDArray[np.floating], signal2: npt.NDArray[np.floating], df: float) -> float:
     """Measure the frequency delay between two signals using cross-correlation.
