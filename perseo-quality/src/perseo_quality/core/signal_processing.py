@@ -12,6 +12,7 @@ import numpy as np
 import numpy.typing as npt
 from scipy import signal
 from scipy.constants import speed_of_light
+from scipy.ndimage import uniform_filter
 
 from perseo_quality.core.generic_dataclasses import DecibelConversion, GetFrequencyMethod, SARRadiometricQuantity
 
@@ -19,6 +20,43 @@ if TYPE_CHECKING:
     from numpy.typing import ArrayLike
     from perseo_core.geometry.navigation import Trajectory
     from perseo_core.timing import PreciseDateTime
+
+
+def nan_uniform_filter(data: np.ndarray, size: int | tuple[int, int]) -> np.ndarray:
+    """Computes a uniform filter as the ratio of two separable box filters: the
+    windowed sum of the valid samples divided by the windowed fraction of valid
+    samples.
+
+    Border handling: out-of-bounds samples are treated as valid zeros, matching
+    `uniform_filter(data, size, mode="constant", cval=0.0)`.
+
+    Parameters
+    ----------
+    data : np.ndarray
+        Input array of real or complex values.
+    size : int | tuple[int, int]
+        The sizes of the uniform filter given as a tuple, or as a single number,
+        in which case the size is equal for all axes.
+
+    Returns
+    -------
+    np.ndarray
+        Filtered array. Has the same shape as the input array.
+
+    Examples
+    --------
+    >>> a = np.array([[1.0, 2.0, 3.0], [4.0, np.nan, 6.0], [7.0, 8.0, 9.0]])
+    >>> nan_uniform_filter(a, 3)[1, 1]
+    5.0
+    """
+    mask = np.isfinite(data)
+    filled = np.where(mask, data, 0.0)
+    num = uniform_filter(filled, size=size, mode="constant", cval=0.0)
+    den = uniform_filter(mask.astype(float), size=size, mode="constant", cval=1.0)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        out = num / den
+    out[den < 0.5] = np.nan  # windows with less than half valid data
+    return out
 
 
 def convert_to_db(data: ArrayLike, mode: DecibelConversion = DecibelConversion.POWER) -> ArrayLike:
