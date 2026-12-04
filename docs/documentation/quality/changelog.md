@@ -16,6 +16,7 @@ tags:
 - Restrict perseo-core dependency to version below the next major release to prevent incompatible changes
 - Setting Spectral Analysis variables dtypes in NetCDF output equal to `np.float64`
 - Replacing separable 2D convolutions with uniform filters to improve performances
+- Removing duplicate `masking_outliers_by_percentiles` function
 
 **Bug Fixes**
 

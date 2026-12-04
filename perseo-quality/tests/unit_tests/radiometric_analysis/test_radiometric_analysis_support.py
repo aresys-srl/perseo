@@ -69,22 +69,6 @@ class TestCompute2DHistogram:
         np.testing.assert_allclose(y_bins, self._ref_y_bins, atol=self.tolerance, rtol=0)
 
 
-class TestMaskingOutliersByPercentile:
-    """Testing radiometric_analysis/support.py masking_outliers_by_percentiles function"""
-
-    @pytest.fixture(autouse=True)
-    def _setup(self) -> None:
-        # reference results
-        self._ref_masked_num = 17
-
-    def test_masking_outliers_by_percentiles(self):
-        """Testing masking_outliers_by_percentiles"""
-        random_rng1 = np.random.default_rng(123)
-        raster = random_rng1.random((15, 15))
-        masked = support.masking_outliers_by_percentiles(data=raster, kernel=(5, 5), percentile_boundaries=[20, 80])
-        assert np.sum(np.isnan(masked)) == self._ref_masked_num
-
-
 class TestRadiometricProfilesToNetCDF:
     """Testing radiometric_analysis/support.py radiometric_profiles_to_netcdf function"""
 

@@ -13,6 +13,7 @@ from perseo_quality.core.common import blocks_partitioning
 from perseo_quality.radiometric_analysis.block_wise.config import (
     Radiometric2DHistogramParameters,
 )
+from perseo_quality.radiometric_analysis.block_wise.core.common import masking_outliers_by_percentiles
 
 
 class TestRadiometricAnalysisFunctions:
@@ -390,9 +391,7 @@ class TestRadiometricAnalysisFunctions:
     def test_mask_outlier_by_percentile(self) -> None:
         """Testing masking outliers"""
         kernel = [5, 5]
-        masked = support.masking_outliers_by_percentiles(
-            data=self._test_array, kernel=kernel, percentile_boundaries=[15, 75]
-        )
+        masked = masking_outliers_by_percentiles(data=self._test_array, kernel=kernel, percentile_boundaries=[15, 75])
         assert np.sum(np.isnan(masked)) == self._masking_results
 
     def test_histogram_2d(self) -> None:
