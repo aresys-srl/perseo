@@ -15,7 +15,6 @@ import pandas as pd
 from netCDF4 import Dataset, Group
 
 from perseo_quality.core.generic_dataclasses import SARAcquisitionMode
-from perseo_quality.core.signal_processing import nan_uniform_filter
 from perseo_quality.radiometric_analysis.block_wise.config import Radiometric2DHistogramParameters
 from perseo_quality.radiometric_analysis.custom_dataclasses import RadiometricProfilesOutput
 
@@ -196,39 +195,6 @@ def compute_2d_histogram(
     hist = hist.T
 
     return hist, x_bins, y_bins
-
-
-def masking_outliers_by_percentiles(
-    data: npt.NDArray[np.floating], kernel: tuple[int, int], percentile_boundaries: tuple[int, int]
-) -> npt.NDArray[np.floating]:
-    """Masking outliers outside of provided percentile boundaries setting them to NaN.
-
-    Parameters
-    ----------
-    data : npt.NDArray[np.floating]
-        input 2D array
-    kernel : tuple[int, int]
-        kernel size, height and width in pixels
-    percentile_boundaries : tuple[int, int]
-        data below percentile_boundaries[0] and above percentile_boundaries[1] are set to NaN
-
-    Returns
-    -------
-    npt.NDArray[np.floating]
-        input array with NaN where outliers lie
-    """
-    masking_cond = np.logical_or(
-        data < np.nanpercentile(data.ravel(), percentile_boundaries[0]),
-        data > np.nanpercentile(data.ravel(), percentile_boundaries[1]),
-    ).astype("int64")
-
-    # convolving data with filter kernel
-    mask = np.round(nan_uniform_filter(masking_cond, kernel))
-
-    # masking out data
-    data[np.where(mask)] = np.nan
-
-    return data
 
 
 def radiometric_statistical_analysis_to_df(data: list[RadiometricProfilesOutput]) -> pd.DataFrame:
