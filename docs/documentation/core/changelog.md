@@ -14,6 +14,10 @@ tags:
 
 - Adding `PropagatedCubicSplineOrbit` class, which enables orbit propagation
 
+**Other Changes**
+
+- Changing `Trajectory` domain property to accept unbounded values on both sides
+
 ## v1.0.0
 
 First official release.
