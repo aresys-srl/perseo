@@ -144,6 +144,8 @@ class SARImageType(Enum):
     OCN = auto()
     MSLC = auto()
     COHERENCE = auto()
+    CSLC = auto()
+    NRB = auto()
 
     @staticmethod
     def from_str(label: str) -> SARImageType:
@@ -181,6 +183,10 @@ class SARImageType(Enum):
             return SARImageType.MSLC
         if "COHERENCE MAP" in label:
             return SARImageType.COHERENCE
+        if "COREGISTERED SLANT" in label:
+            return SARImageType.CSLC
+        if "NORMALIZED RADAR BACKSCATTER" in label:
+            return SARImageType.NRB
 
         raise RuntimeError(f"{label} label not supported")
 
