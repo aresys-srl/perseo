@@ -13,6 +13,7 @@ tags:
 **Additional Features**
 
 - Adding `PropagatedCubicSplineOrbit` class, which enables orbit propagation.
+- Adding `KeplerianOrbit` class, which models an ideal two-body orbit from Keplerian orbital elements, together with `KeplerianOrbitalParameters` and the `compute_semi_major_axis` utility
 
 **Other Changes**
 
