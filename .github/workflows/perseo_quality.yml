@@ -229,7 +229,7 @@ jobs:
           retention-days: 14
 
   publish:
-    needs: [ruff, pylint, unittest_linux, unittest_windows, build]
+    needs: [ruff, pylint, unittest_linux, unittest_windows, integration_test_linux, build]
     if: startsWith(github.ref_name, 'perseo-quality-v')
 
     runs-on: ubuntu-latest
