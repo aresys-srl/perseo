@@ -102,7 +102,7 @@ print(f"Trajectory valid from {domain_start} to {domain_end}")
     trajectory.position(3.0)   # Error: after end time
     ```
 
-    If evaluation outside the domain is required, use a trajectory implementation that supports it, such as [`PropagatedCubicSplineOrbit`](index.md#propagated-cubic-spline-orbit) for satellite orbits.
+    If evaluation outside the domain is required, use a trajectory implementation that supports it, such as [`PropagatedCubicSplineOrbit`][perseo_core.geometry.navigation.propagated_cubic_spline_orbit.PropagatedCubicSplineOrbit] for satellite orbits.
 
 ## Use Cases
 

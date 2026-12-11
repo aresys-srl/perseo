@@ -22,7 +22,7 @@ This section defines three commonly used reference frames:
 
 All rotations must explicitly state the source and target frames.
 
-The [`reference_frames`][perseo_core.geometry.pointing.reference_frames] module provides utilities to compute rotations needed to transform between reference frames.
+The [`reference_frames`](api.md#reference-frames) module provides utilities to compute rotations needed to transform between reference frames.
 
 ## Global Reference Frame
 
