@@ -12,11 +12,12 @@ tags:
 
 **Additional Features**
 
-- Adding `PropagatedCubicSplineOrbit` class, which enables orbit propagation
+- Adding `PropagatedCubicSplineOrbit` class, which enables orbit propagation.
 
 **Other Changes**
 
-- Changing `Trajectory` domain property to accept unbounded values on both sides
+- Changing `Trajectory` domain property to accept unbounded values on both sides.
+- Improving inverse geocoding functionalities guards against unbound and not overlapping `Trajectory` domain.
 
 ## v1.0.0
 
