@@ -89,11 +89,16 @@ def inverse_geocoding_monostatic(
         if init_guess_search_time_step is None:
             msg = "Invalid inputs: specify one between az_initial_time_guesses and init_guess_search_time_step"
             raise RuntimeError(msg)
+        # automatic initial guesses require a bounded time domain
+        start_time, end_time = trajectory.domain
+        if start_time is None or end_time is None:
+            msg = (
+                "Automatic initial guess computation requires a bounded trajectory; "
+                "provide az_initial_time_guesses for unbounded trajectories"
+            )
+            raise RuntimeError(msg)
         # computing an initial guess for the Newton method
-        time_axis = (
-            np.arange(0, trajectory.domain[1] - trajectory.domain[0], init_guess_search_time_step)
-            + trajectory.domain[0]
-        )
+        time_axis = np.arange(0, end_time - start_time, init_guess_search_time_step) + start_time
         # computing an initial guess for the Newton method
         az_initial_time_guesses = inverse_geocoding_monostatic_init(
             trajectory=trajectory,
@@ -172,11 +177,16 @@ def inverse_geocoding_monostatic_with_attitude(
         if init_guess_search_time_step is None:
             msg = "Invalid inputs: specify one between az_initial_time_guesses and init_guess_search_time_step"
             raise RuntimeError(msg)
+        # automatic initial guesses require a bounded time domain
+        start_time, end_time = trajectory.domain
+        if start_time is None or end_time is None:
+            msg = (
+                "Automatic initial guess computation requires a bounded trajectory; "
+                "provide az_initial_time_guesses for unbounded trajectories"
+            )
+            raise RuntimeError(msg)
         # computing an initial guess for the Newton method
-        time_axis = (
-            np.arange(0, trajectory.domain[1] - trajectory.domain[0], init_guess_search_time_step)
-            + trajectory.domain[0]
-        )
+        time_axis = np.arange(0, end_time - start_time, init_guess_search_time_step) + start_time
         # computing an initial guess for the Newton method
         az_initial_time_guesses = inverse_geocoding_monostatic_init(
             trajectory=trajectory,
@@ -309,15 +319,18 @@ def inverse_geocoding_bistatic(
         if init_guess_search_time_step is None:
             msg = "Invalid inputs: specify one between az_initial_time_guesses and init_guess_search_time_step"
             raise RuntimeError(msg)
+        # automatic initial guesses require bounded time domains
+        rx_start_time, rx_end_time = trajectory_rx.domain
+        tx_start_time, tx_end_time = trajectory_tx.domain
+        if rx_start_time is None or rx_end_time is None or tx_start_time is None or tx_end_time is None:
+            msg = (
+                "Automatic initial guess computation requires bounded trajectories; "
+                "provide az_initial_time_guesses for unbounded trajectories"
+            )
+            raise RuntimeError(msg)
         # computing an initial guess for the Newton method
-        time_axis_rx = (
-            np.arange(0, trajectory_rx.domain[1] - trajectory_rx.domain[0], init_guess_search_time_step)
-            + trajectory_rx.domain[0]
-        )
-        time_axis_tx = (
-            np.arange(0, trajectory_tx.domain[1] - trajectory_tx.domain[0], init_guess_search_time_step)
-            + trajectory_tx.domain[0]
-        )
+        time_axis_rx = np.arange(0, rx_end_time - rx_start_time, init_guess_search_time_step) + rx_start_time
+        time_axis_tx = np.arange(0, tx_end_time - tx_start_time, init_guess_search_time_step) + tx_start_time
         az_initial_time_guesses = inverse_core.inverse_geocoding_bistatic_init_core(
             trajectory_rx=trajectory_rx,
             trajectory_tx=trajectory_tx,
@@ -329,9 +342,15 @@ def inverse_geocoding_bistatic(
         )
 
     # checking if orbits are overlapped
-    axis_start_time = np.max([trajectory_tx.domain[0], trajectory_rx.domain[0]])
-    axis_end_time = np.min([trajectory_tx.domain[-1], trajectory_rx.domain[-1]])
-    axis_length = axis_end_time - axis_start_time
+    rx_start_time, rx_end_time = trajectory_rx.domain
+    tx_start_time, tx_end_time = trajectory_tx.domain
+    if rx_start_time is None or rx_end_time is None or tx_start_time is None or tx_end_time is None:
+        # trajectories unbounded on at least one side are defined for every time, hence they always overlap
+        axis_length = np.inf
+    else:
+        axis_start_time = np.max([tx_start_time, rx_start_time])
+        axis_end_time = np.min([tx_end_time, rx_end_time])
+        axis_length = axis_end_time - axis_start_time
 
     if axis_length <= 0:
         msg = "Invalid input trajectories: the two orbits are not overlapped"

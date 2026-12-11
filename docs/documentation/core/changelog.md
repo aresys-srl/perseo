@@ -12,7 +12,13 @@ tags:
 
 **Additional Features**
 
-- Adding `PropagatedCubicSplineOrbit` class, which enables orbit propagation
+- Adding `PropagatedCubicSplineOrbit` class, which enables orbit propagation.
+- Adding `KeplerianOrbit` class, which models an ideal two-body orbit from Keplerian orbital elements, together with `KeplerianOrbitalParameters` and the `compute_semi_major_axis` utility
+
+**Other Changes**
+
+- Changing `Trajectory` domain property to accept unbounded values on both sides.
+- Updating inverse geocoding functionalities guards against unbound `Trajectory` domain.
 
 ## v1.0.0
 

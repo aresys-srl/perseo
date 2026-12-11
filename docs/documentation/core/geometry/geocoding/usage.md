@@ -112,6 +112,13 @@ The main implemented functions are:
 
 All functions support vectorized operations on `(N, 3)` coordinate arrays.
 
+!!! note "Initial time guesses"
+
+    When `az_initial_time_guesses` is not provided, the initial-guess search time axis is derived from the trajectory
+    time domain, which must therefore be bounded. For trajectories unbounded on one or both sides, such as
+    [`KeplerianOrbit`][perseo_core.geometry.navigation.keplerian_orbit.KeplerianOrbit], provide
+    `az_initial_time_guesses` explicitly. Note that `trajectory.domain[0]` is `None` for such trajectories.
+
 Here are some examples on how to use the inverse geocoding functions:
 
 ### Inverse geocoding monostatic

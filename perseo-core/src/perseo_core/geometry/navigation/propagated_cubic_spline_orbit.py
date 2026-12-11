@@ -222,7 +222,7 @@ class PropagatedCubicSplineOrbit(Trajectory[PreciseDateTime]):  # type: ignore[t
     def _evaluate(
         self, time: PreciseDateTime | npt.NDArray, method: Literal["position", "velocity", "acceleration"]
     ) -> np.ndarray:
-        t: npt.NDArray = np.atleast_1d(time)  # type: ignore[type-var]  # pyrefly: ignore[no-matching-overload]
+        t: npt.NDArray = np.atleast_1d(time)  # type: ignore[arg-type]  # pyrefly: ignore[no-matching-overload]
         self._ensure_covers(t.min(), t.max())
 
         start, end = self._original.domain
