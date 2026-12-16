@@ -14,6 +14,7 @@ tags:
 
 - Adding `PropagatedCubicSplineOrbit` class, which enables orbit propagation.
 - Adding `KeplerianOrbit` class, which models an ideal two-body orbit from Keplerian orbital elements, together with `KeplerianOrbitalParameters` and the `compute_semi_major_axis` utility
+- Adding `perseo-core/imaging` module with the SAR data model and quick-look generation utilities.
 
 **Other Changes**
 
