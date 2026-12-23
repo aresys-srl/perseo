@@ -12,7 +12,7 @@ for performing generic and broadly used operations, serving all other PERSEO mod
 framework.
 
 The main functionalities provided are separated into thematic modules, each one providing a specific set of functions, classes
-and methods. The two main modules implemented are:
+and methods. The main modules implemented are:
 
 <div class="result" markdown>
 
@@ -21,6 +21,8 @@ and methods. The two main modules implemented are:
 :lucide-alarm-clock:{ .lg .middle } [__Timing__](timing/index.md#time){ data-preview } : precise timing for SAR operations, time conversion, etc.
 
 :lucide-logs:{ .lg .middle } [__Logging__](logging/index.md#log){ data-preview } : useful logging features for PERSEO projects
+
+:lucide-image:{ .lg .middle } [__Imaging__](imaging/index.md#imaging){ data-preview } : SAR data model and quick-look generation
 
 </div>
 
