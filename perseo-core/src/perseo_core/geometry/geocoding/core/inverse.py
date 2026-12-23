@@ -442,7 +442,7 @@ def inverse_geocoding_monostatic_init_core(
             sensor_positions=trajectory.position(time_axis),
             sensor_velocities=trajectory.velocity(time_axis),
             ground_point=point,
-            doppler_frequency=doppler_frequencies[id_point],
+            doppler_frequency=float(doppler_frequencies[id_point]),
             wavelength=wavelength,
         )
         assert isinstance(doppler_centroid_equation, np.ndarray)
@@ -530,7 +530,7 @@ def inverse_geocoding_bistatic_init_core(  # noqa: C901
         points = np.full((doppler_frequencies.size, 3), points)
 
     # creating a common time axis valid for both orbits
-    d_t = min(np.mean(np.diff(time_axis_rx)), np.mean(np.diff(time_axis_tx)))
+    d_t = min(float(np.mean(np.diff(time_axis_rx))), float(np.mean(np.diff(time_axis_tx))))
 
     axis_start_time = np.max([time_axis_tx[0], time_axis_rx[0]])
     axis_end_time = np.min([time_axis_tx[-1], time_axis_rx[-1]])
