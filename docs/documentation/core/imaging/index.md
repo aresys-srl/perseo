@@ -38,7 +38,9 @@ flowchart TD
 
 :lucide-book-open-check:{ .lg .middle } [__Quicklook usage__](usage.md){ data-preview } : tutorial with the quicklook glossary, grid examples, kernels, transforms and strip-wise generation
 
+:lucide-map:{ .lg .middle } [__Geospatial and export__](geospatial.md){ data-preview } : footprints, square ground cells, cardinal orientation and KML/KMZ overlays
+
 </div>
 
 !!! info "Filtered raster, not georeferenced product"
-    The quicklook engine produces a **filtered raster** on an explicit sampling grid. It does not apply geographic orientation, flips, georeferencing or display stretches. The default transformation is [`MagnitudeTransform`][perseo_core.imaging.quicklook.transforms.MagnitudeTransform], which returns linear amplitudes so that strips and tiles can be generated independently and stretched globally at draw time. Orientation belongs to export or presentation.
+    The quicklook engine produces a **filtered raster** on an explicit sampling grid. It does not apply geographic orientation, flips, georeferencing or display stretches. The default transformation is [`MagnitudeTransform`][perseo_core.imaging.quicklook.transforms.MagnitudeTransform], which returns linear amplitudes so that strips and tiles can be generated independently and stretched globally at draw time. Orientation belongs to export or presentation; see [Geospatial and export](geospatial.md).

@@ -26,3 +26,11 @@ tags:
 ## Quicklook transforms
 
 ::: perseo_core.imaging.quicklook.transforms
+
+## Geospatial orientation and footprint
+
+::: perseo_core.imaging.geospatial.orientation
+
+## KML/KMZ overlay export
+
+::: perseo_core.imaging.geospatial.kml
