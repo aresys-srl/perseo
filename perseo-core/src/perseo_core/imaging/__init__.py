@@ -3,4 +3,5 @@
 
 """Imaging utilities for SAR data manipulation."""
 
+from perseo_core.imaging.geospatial import *
 from perseo_core.imaging.models import *
